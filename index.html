@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Символьный арт — фото в ASCII из символов</title>
+  <meta name="description" content="Превращает любое фото в картинку из символов (ASCII-арт). Загрузите файл, перетащите его или вставьте из буфера — всё работает прямо в браузере, без сервера, регистрации и трекеров.">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b0f14'/%3E%3Ctext%20x='32'%20y='45'%20font-family='monospace'%20font-size='38'%20font-weight='700'%20text-anchor='middle'%20fill='%236ee7b7'%3E@%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#result">Перейти к результату</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <svg class="logo" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6ee7b7"/>
+            <stop offset="1" stop-color="#7aa2ff"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="41" height="41" rx="12" fill="#11161d" stroke="url(#logoGrad)" stroke-width="2"/>
+        <text x="22" y="23" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700" fill="url(#logoGrad)">@#%</text>
+      </svg>
+      <div>
+        <h1>Символьный арт</h1>
+        <p class="slogan">Фото → картинка из символов. Всё в браузере.</p>
+      </div>
+    </div>
+    <span class="badge">Без загрузки на сервер</span>
+  </header>
+
+  <main class="layout">
+
+    <!-- ===================== Загрузка фото ===================== -->
+    <section class="panel upload-panel" aria-labelledby="uploadTitle">
+      <h2 class="panel-title" id="uploadTitle">Фото</h2>
+
+      <div class="dropzone" id="dropzone" role="button" tabindex="0"
+           aria-label="Загрузить фото: нажмите, чтобы выбрать файл, или перетащите файл сюда"
+           aria-describedby="dropzoneHint">
+        <svg class="dropzone-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 16V4"/>
+          <path d="m7 9 5-5 5 5"/>
+          <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+        </svg>
+        <span class="dropzone-main">Перетащите фото сюда</span>
+        <span class="dropzone-sub" id="dropzoneHint">PNG, JPG, WebP, GIF, BMP или SVG — или нажмите, чтобы выбрать</span>
+      </div>
+
+      <input class="sr-only" type="file" id="fileInput" accept="image/*">
+
+      <div class="upload-actions">
+        <label class="btn btn-primary" for="fileInput">Выбрать фото</label>
+        <button type="button" class="btn" id="pasteBtn">Вставить из буфера</button>
+      </div>
+
+      <p class="notice" id="uploadError" role="alert" hidden></p>
+      <p class="notice notice-info" id="uploadNote" role="status" hidden></p>
+
+      <figure class="source-preview" id="sourcePreview" hidden>
+        <img id="sourceImage" alt="Превью исходного фото" width="68" height="68">
+        <figcaption class="source-meta">
+          <span class="source-name" id="sourceName"></span>
+          <span class="source-dims" id="sourceDims"></span>
+          <button type="button" class="btn btn-small btn-ghost" id="resetPhotoBtn">Убрать фото</button>
+        </figcaption>
+      </figure>
+
+      <div class="examples-block">
+        <h3 class="sub-title">Или попробуйте пример</h3>
+        <div class="examples" id="examples" role="group" aria-label="Примеры для быстрого старта">
+          <button type="button" class="example" data-example="cat">
+            <img alt="" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Кот</span>
+          </button>
+          <button type="button" class="example" data-example="sunset">
+            <img alt="" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Закат</span>
+          </button>
+          <button type="button" class="example" data-example="portrait">
+            <img alt="" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Портрет</span>
+          </button>
+          <button type="button" class="example" data-example="space">
+            <img alt="" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Космос</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Результат ===================== -->
+    <section class="panel result-panel" id="result" tabindex="-1" aria-labelledby="resultTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="resultTitle">Результат</h2>
+        <span class="counter" id="sizeCounter">—</span>
+      </div>
+
+      <div class="toolbar" id="toolbar" role="group" aria-label="Действия с результатом" hidden>
+        <button type="button" class="btn btn-small" id="copyBtn">Копировать текст</button>
+        <button type="button" class="btn btn-small" id="downloadTxtBtn">Скачать .txt</button>
+        <button type="button" class="btn btn-small" id="downloadPngBtn">Скачать .png</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage-empty" id="emptyState">
+          <pre class="empty-art" aria-hidden="true">        .:-=+*#%@@@@%#*+=-:.
+    .:=*#%@@@@@@@@@@@@@@%#*=:.
+ .-+#%@@@@@@@@@@@@@@@@@@@@@@%#+-.</pre>
+          <p class="empty-title">Здесь появится картинка из символов</p>
+          <p class="empty-hint">Перетащите фото сюда, вставьте из буфера (Ctrl+V) или выберите файл.</p>
+        </div>
+        <div class="stage-view" id="stageView" hidden>
+          <div class="ascii-text" id="asciiText" role="region" tabindex="0" hidden
+               aria-label="Результат: картинка из символов. Текст можно выделить и скопировать">
+            <pre class="ascii-pre" id="asciiPre"></pre>
+          </div>
+          <canvas class="ascii-canvas" id="asciiCanvas" role="img" hidden
+                  aria-label="Результат: цветная картинка из символов"></canvas>
+        </div>
+      </div>
+
+      <p class="hint result-note" id="resultNote" hidden></p>
+      <p class="hint result-note" id="hScrollHint" hidden>Результат шире окна — прокрутите сцену по горизонтали, чтобы увидеть правый край.</p>
+      <p class="hint result-hint">Картинка обрабатывается прямо в вашем браузере и никуда не отправляется.</p>
+    </section>
+
+    <!-- ===================== Настройки ===================== -->
+    <section class="panel settings-panel" id="settings" aria-labelledby="settingsTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="settingsTitle">Настройки</h2>
+        <button type="button" class="btn btn-small btn-ghost" id="resetSettingsBtn">Сбросить настройки</button>
+      </div>
+
+      <div class="presets">
+        <span class="presets-label" id="presetsLabel">Пресеты</span>
+        <div class="preset-row" id="presetRow" role="group" aria-labelledby="presetsLabel">
+          <button type="button" class="chip" data-preset="terminal" aria-pressed="false">Терминал</button>
+          <button type="button" class="chip" data-preset="contour" aria-pressed="false">Контур</button>
+          <button type="button" class="chip" data-preset="dense" aria-pressed="false">Плотный арт</button>
+          <button type="button" class="chip" data-preset="poster" aria-pressed="false">Постер</button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="field">
+          <div class="field-head">
+            <label for="rampSelect">Набор символов</label>
+          </div>
+          <select id="rampSelect">
+            <option value="classic">Классика — .:-=+*#%@</option>
+            <option value="dense">Плотный — 70 символов</option>
+            <option value="minimal">Минимал — .:+#@</option>
+            <option value="blocks">Блоки — ░▒▓█</option>
+            <option value="dots">Точки — .·:;+*#@</option>
+            <option value="digits">Цифры — .123456789#</option>
+            <option value="custom">Свой набор</option>
+          </select>
+        </div>
+
+        <div class="field" id="customRampField" hidden>
+          <div class="field-head">
+            <label for="customRamp">Свои символы</label>
+          </div>
+          <input type="text" id="customRamp" autocomplete="off" spellcheck="false"
+                 placeholder=" .:-=+*#%@" aria-describedby="customRampHint">
+          <p class="hint" id="customRampHint">От светлого к тёмному: первый символ — самый лёгкий, последний — самый плотный.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="widthRange">Ширина, символов</label>
+          </div>
+          <div class="width-row">
+            <input type="range" id="widthRange" min="40" max="320" step="1" value="140">
+            <input type="number" id="widthNumber" min="40" max="320" step="1" value="140"
+                   inputmode="numeric" aria-label="Ширина в символах">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="brightness">Яркость</label>
+            <output id="brightnessOut" for="brightness">0</output>
+          </div>
+          <input type="range" id="brightness" min="-100" max="100" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="contrast">Контраст</label>
+            <output id="contrastOut" for="contrast">0</output>
+          </div>
+          <input type="range" id="contrast" min="-100" max="100" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="gamma">Гамма</label>
+            <output id="gammaOut" for="gamma">1.00</output>
+          </div>
+          <input type="range" id="gamma" min="0.4" max="2.2" step="0.05" value="1">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="sharpen">Резкость (контуры)</label>
+            <output id="sharpenOut" for="sharpen">0.00</output>
+          </div>
+          <input type="range" id="sharpen" min="0" max="2" step="0.05" value="0">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="colorMode">Цвет</label>
+          </div>
+          <select id="colorMode">
+            <option value="bw">Ч/б</option>
+            <option value="color">Оригинальные цвета</option>
+            <option value="green">Зелёный терминал</option>
+            <option value="amber">Янтарный терминал</option>
+            <option value="sepia">Сепия</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="lineHeight">Межстрочный интервал</label>
+            <output id="lineHeightOut" for="lineHeight">1.00</output>
+          </div>
+          <input type="range" id="lineHeight" min="0.7" max="1.4" step="0.05" value="1">
+        </div>
+
+        <div class="field span-all">
+          <div class="toggles">
+            <label class="check"><input type="checkbox" id="invert"><span>Инверсия</span></label>
+            <label class="check"><input type="checkbox" id="darkBg" checked><span>Тёмный фон</span></label>
+            <label class="check"><input type="checkbox" id="smooth" checked><span>Умное сглаживание</span></label>
+          </div>
+          <p class="hint">«Тёмный фон» — светлые символы на тёмном, как в терминале. Снимите галочку — будет как на бумаге.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Работает без сервера, без трекеров и рекламы. Код открыт по лицензии MIT.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Для работы приложения нужен включённый JavaScript.</p>
+  </noscript>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
